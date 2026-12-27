@@ -24,7 +24,9 @@ At the time of writing it isn't supported by `libfprintd` which subsiquently ren
 Here's an instruction on how to setup a fingerprint reader on FreeBSD:
 
 The entire installation is done *as root!*
+
 First lets get: python-validity driver, open-fprintd, this repo with a patch and scripts.
+
 Get them and apply my patch:
 ```bash
 git clone https://github.com/uunicorn/python-validity.git /usr/local/libexec/python-validity
