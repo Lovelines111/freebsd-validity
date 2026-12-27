@@ -1,3 +1,4 @@
+# Overview
 This repo contains:
 1. A patch I made for uunicorn's python-validity that allows it to run on FreeBSD.
 2. An instruction on how to set up a fingerprint reader so it works on FreeBSD using said patch.
@@ -13,14 +14,12 @@ With the patch I have tested these features:
 4. verifying -- works
 5. deleting an enroll -- works
 
-Overall I see no issues with the port so far. 
-Access permissions are set in system-local.con file and will properly restrict users from enrolling others
-and doing other bad things.
-
-I only have one reader to test on. It is the one that goes with the Thinkpad X1 Carbon Gen 6 (`06cb:009a`)
+Overall I see no issues with the port so far.
+But I only have one reader to test on. It is the one that goes with the Thinkpad X1 Carbon Gen 6 (`06cb:009a`)
 At the time of writing it isn't supported by `libfprintd` which subsiquently renders regular `fprintd` useless on its own.
 
 
+# Setup
 
 Here's an instruction on how to setup a fingerprint reader on FreeBSD:
 
