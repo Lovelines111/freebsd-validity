@@ -23,13 +23,8 @@ At the time of writing it isn't supported by `libfprintd` which subsiquently ren
 
 Here's an instruction on how to setup a fingerprint reader on FreeBSD:
 
-Tip: If you're getting strange errors when running python_validity such as `0315` you should reset your reader. Its safe.
-     Find its udev number with `usbconfig -l`, then run `usbconf -d udev0.4 reset` (replace the udev number with yours.)
-     This is required after factory resetting or setting up for the first time. 
-
-
-To make fingerprint work correctly you'll need: python-validity driver, open-fprintd, my repo with a patch and scripts.
 The entire installation is done *as root!*
+First lets get: python-validity driver, open-fprintd, this repo with a patch and scripts.
 Get them and apply my patch:
 ```bash
 git clone https://github.com/uunicorn/python-validity.git /usr/local/libexec/python-validity
