@@ -1,0 +1,3 @@
+#!/bin/sh
+install -d -m 700 /var/db/python-validity
+exec env PYTHONPATH=/usr/local/libexec/python-validity /usr/local/bin/python3 /usr/local/libexec/python-validity/bin/validity-sensors-firmware

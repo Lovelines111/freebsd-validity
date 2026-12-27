@@ -1,0 +1,15 @@
+#!/bin/sh
+# PROVIDE: python_validity
+# REQUIRE: open_fprintd
+# KEYWORD: shurdown
+
+. /etc/rc.subr
+name=python_validity
+rcvar=python_validity_enable
+pidfile=/var/run/$name.pid
+command=/usr/sbin/daemon
+procname=$command
+command_args="-f -r -R 5 -P $pidfile -o /var/log/$name.log /usr/local/sbin/validity-start"
+load_rc_config $name
+: ${python_validity_enable:=NO}
+run_rc_command "$1"

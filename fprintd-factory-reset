@@ -1,0 +1,18 @@
+#!/bin/sh
+set -e
+src=/usr/local/libexec/python-validity
+data=/var/db/python-validity
+
+ls $data/*.xpfwext >/dev/null 2>&1 || { echo "Run fprintd-download-firmware first"; exit 1; }
+printf 'This wipes out the reader clean. Type yes to continue: '
+read answer
+[ "$answer" = yes ] || exit 1
+
+service python_validity stop
+dev=$(usbconfig list | awk -F: '/Fingerprint/{print $1}')
+usbconfig -d "$dev" reset
+sleep 2
+env PYTHONPATH=$src python3 $src/scripts/factory-reset.py
+rm -f $data/calib-data.bin
+sleep 5
+service python_validity start

@@ -1,0 +1,50 @@
+diff --git a/dbus_service/dbus-service b/dbus_service/dbus-service
+index 1c63e8d..d0baca4 100755
+--- a/dbus_service/dbus-service
++++ b/dbus_service/dbus-service
+@@ -222,7 +222,7 @@ def main():
+     parser.add_argument('--debug', help='Enable tracing', action='store_true')
+     parser.add_argument('--devpath', help='USB device path: usb-<busnum>-<address>')
+     parser.add_argument('--configpath',
+-                        default='/etc/python-validity',
++                        default='/usr/local/etc/python-validity',
+                         type=Path,
+                         help='Path to config files')
+     args = parser.parse_args()
+diff --git a/validitysensor/init_data_dir.py b/validitysensor/init_data_dir.py
+index 2f38872..fb562f0 100644
+--- a/validitysensor/init_data_dir.py
++++ b/validitysensor/init_data_dir.py
+@@ -1,6 +1,6 @@
+ import os
+ 
+-PYTHON_VALIDITY_DATA_DIR = '/var/run/python-validity/'
++PYTHON_VALIDITY_DATA_DIR = '/var/db/python-validity/'
+ 
+ def init_data_dir():
+     if not os.path.isdir(PYTHON_VALIDITY_DATA_DIR):
+diff --git a/validitysensor/tls.py b/validitysensor/tls.py
+index ec634c3..8baf533 100644
+--- a/validitysensor/tls.py
++++ b/validitysensor/tls.py
+@@ -3,6 +3,8 @@ import logging
+ import os
+ import pickle
+ import typing
++import io
++import subprocess
+ from binascii import hexlify, unhexlify
+ from hashlib import sha256
+ from struct import pack, unpack
+@@ -93,9 +95,9 @@ class Tls:
+         self.trace_enabled = False
+         self.reset()
+         try:
+-            with open('/sys/class/dmi/id/product_name', 'r') as node:
++            with io.StringIO(subprocess.check_output(['/bin/kenv', '-q', 'smbios.system.product'], text=True)) as node:
+                 product_name = node.read().strip()
+-            with open('/sys/class/dmi/id/product_serial', 'r') as node:
++            with io.StringIO(subprocess.check_output(['/bin/kenv', '-q', 'smbios.system.serial'], text=True)) as node:
+                 product_serial = node.read().strip()
+         except:
+             product_name = 'VirtualBox'

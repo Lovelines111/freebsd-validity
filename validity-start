@@ -1,0 +1,5 @@
+#!/bin/sh
+dev=$(/usr/sbin/usbconfig list | awk -F: '/Fingerprint/{print $1}')
+[ -n "$dev" ] && /usr/sbin/usbconfig -d "$dev" reset
+sleep 2
+exec /usr/bin/env PYTHONPATH=/usr/local/libexec/python-validity /usr/local/bin/python3 /usr/local/libexec/python-validity/dbus_service/dbus-service

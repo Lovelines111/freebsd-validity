@@ -1,0 +1,15 @@
+/usr/local/libexec/!/bin/sh
+# PROVIDE: open_fprintd
+# REQUIRE: dbus
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+name=open_fprintd
+rcvar=open_fprintd_enable
+pidfile=/var/run/$name.pid
+command=/usr/sbin/daemon
+procname=$command
+command_args="-f -r -R 5 -P $pidfile -o /var/log/$name.log /usr/bin/env PYTHONPATH=/usr/local/libexec/open-fprintd /usr/local/bin/python3 /usr/local/libexec/open-fprintd/dbus_service/open-fprintd"
+load_rc_config $name
+: ${open_fprintd_enable:=NO}
+run_rc_command "$1"
